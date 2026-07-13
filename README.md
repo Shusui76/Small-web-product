@@ -1,69 +1,47 @@
-# BlockerDesk
+# Erik's Auto Care — Website
 
-BlockerDesk is a small, local-first launch blocker triage board for founders and builders who need to clear the last issues before shipping.
+A professional, single-page website for Erik's auto repair business.
 
-It is intentionally frontend-only: no backend, no database, no auth, no API routes, and no environment variables. Blockers persist in browser `localStorage`.
+## What's Inside
 
-## What It Does
+- **Hero section** with clear calls to action (book a service / call now)
+- **Trust stats** (years of experience, cars repaired, warranty, rating)
+- **Services grid** — brakes, oil changes, diagnostics, maintenance, tires, electrical
+- **About Erik** — the shop's story and promises to customers
+- **Customer reviews**
+- **Contact section** — phone, address, email, hours, and an appointment request form
+- Fully responsive (mobile menu included), smooth scrolling, and subtle scroll animations
 
-- Track blockers across New, Investigating, Waiting, and Ready to Clear.
-- Filter by owner, severity, and launch-critical status.
-- Sort by due date or severity.
-- Edit blocker stage, owner, severity, and critical status inline.
-- Show launch readiness and launch-critical counts.
-- Copy a concise Markdown action plan for the highest-priority blockers.
+## Tech
 
-## Tech Stack
+Just one file: `index.html`. No build step, no dependencies, no backend.
+The appointment form opens the visitor's email app with the request pre-filled.
 
-- Framework: Next.js App Router
-- Runtime: React 19 on Next.js 15
-- Language: TypeScript
-- Styling: Tailwind CSS
-- Icons: lucide-react
-- Package manager: npm with `package-lock.json`
+## Before Going Live — Update the Placeholders
 
-## Run Locally
+Search `index.html` and replace:
+
+- `(555) 012-3456` and `+15550123456` — the shop's real phone number
+- `erik@eriksautocare.com` — the shop's real email address
+- `123 Main Street, Your Town, ST 00000` — the real shop address
+- Business hours in the Contact section
+- Stats in the hero (years of experience, cars repaired, warranty terms)
+
+## How to Host It (Free)
+
+**GitHub Pages:** In this repo, go to Settings → Pages → set Source to the
+`main` branch (root folder). The site will be live at
+`https://<username>.github.io/<repo-name>/` in a minute or two.
+
+Netlify, Vercel, or Cloudflare Pages also work — just point them at this repo
+with no build command and `/` as the output directory.
+
+## Preview Locally
+
+Open `index.html` in any browser, or run:
 
 ```bash
-npm install
-npm run dev
+python3 -m http.server 8000
 ```
 
-Open the local URL printed by Next.js, usually `http://localhost:3000`.
-
-## Production Checks
-
-```bash
-npm run lint
-npm run typecheck
-npm test
-npm run build
-```
-
-`npm test` currently runs the TypeScript check.
-
-## Deploy To Vercel
-
-1. Push this folder to a GitHub, GitLab, or Bitbucket repository.
-2. In Vercel, create a new project from that repository.
-3. Use the settings below.
-4. Leave environment variables empty.
-5. Deploy.
-
-### Vercel Settings
-
-- Framework Preset: `Next.js`
-- Root Directory: `.` if this folder is the repository root
-- Install Command: `npm install`
-- Build Command: `npm run build`
-- Output Directory: leave empty
-- Development Command: `npm run dev`
-- Node.js Version: Vercel default, or Node 22.x
-- Environment Variables: none required
-
-## Deployment Notes
-
-- The production build is static for the current app routes.
-- No service credentials are required at runtime.
-- User data is stored per browser/device in `localStorage`.
-- The QA report is in `design-qa.md`.
+and visit `http://localhost:8000`.

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Erik's Auto Care — honest, expert auto repair. Brakes, diagnostics, oil changes, tires and more. Book your service today.">
+<title>Erik's Auto Care — Expert Auto Repair You Can Trust</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --bg-soft: #161a21;
+    --bg-card: #1c212b;
+    --line: #2a3140;
+    --text: #eef1f6;
+    --text-dim: #9aa5b5;
+    --accent: #f5a623;
+    --accent-strong: #e8940a;
+    --accent-ink: #1a1200;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+
+  .container { width: min(1120px, 92%); margin: 0 auto; }
+
+  /* ===== Header ===== */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15,17,21,.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; letter-spacing: .3px; }
+  .brand svg { width: 30px; height: 30px; }
+  .brand span em { color: var(--accent); font-style: normal; }
+  .nav-links { display: flex; align-items: center; gap: 28px; font-size: .95rem; }
+  .nav-links a { color: var(--text-dim); transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.btn, .nav-links a.btn:hover { color: var(--accent-ink); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: var(--accent-ink);
+    font-weight: 700; font-size: .95rem;
+    padding: 11px 22px; border-radius: 999px;
+    border: none; cursor: pointer;
+    transition: transform .15s, background .2s, box-shadow .2s;
+    box-shadow: 0 4px 18px rgba(245,166,35,.25);
+  }
+  .btn:hover { background: var(--accent-strong); transform: translateY(-1px); }
+  .btn.ghost {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--line); box-shadow: none;
+  }
+  .btn.ghost:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+  .nav-toggle svg { width: 26px; height: 26px; stroke: var(--text); }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: 96px 0 110px;
+    background:
+      radial-gradient(1000px 500px at 80% -10%, rgba(245,166,35,.12), transparent 60%),
+      radial-gradient(700px 400px at 10% 110%, rgba(245,166,35,.07), transparent 60%),
+      var(--bg);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.018) 0 2px, transparent 2px 14px);
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 640px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .82rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 18px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--accent); }
+  h1 {
+    font-size: clamp(2.3rem, 5.5vw, 3.6rem);
+    line-height: 1.12; font-weight: 800; letter-spacing: -.5px;
+    margin-bottom: 20px;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero p { color: var(--text-dim); font-size: 1.12rem; max-width: 520px; margin-bottom: 34px; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .trust-strip {
+    position: relative; z-index: 1;
+    margin-top: 70px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .trust-item {
+    background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px;
+  }
+  .trust-item strong { display: block; font-size: 1.55rem; font-weight: 800; color: var(--accent); }
+  .trust-item span { color: var(--text-dim); font-size: .88rem; }
+
+  /* ===== Sections ===== */
+  section { padding: 90px 0; }
+  .section-head { max-width: 620px; margin-bottom: 52px; }
+  .section-head h2 {
+    font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 800; letter-spacing: -.4px;
+    margin: 10px 0 14px;
+  }
+  .section-head p { color: var(--text-dim); font-size: 1.05rem; }
+
+  /* ===== Services ===== */
+  .services { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .service-card {
+    background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 30px 26px;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .service-card:hover { transform: translateY(-4px); border-color: rgba(245,166,35,.5); box-shadow: var(--shadow); }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: rgba(245,166,35,.12); border: 1px solid rgba(245,166,35,.25);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .service-icon svg { width: 26px; height: 26px; stroke: var(--accent); }
+  .service-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+  .service-card p { color: var(--text-dim); font-size: .95rem; }
+
+  /* ===== About ===== */
+  .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; }
+  .about-visual {
+    position: relative; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--line); background: var(--bg-card);
+    aspect-ratio: 4 / 3;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-visual svg { width: 62%; height: auto; opacity: .9; }
+  .about-content h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); font-weight: 800; letter-spacing: -.4px; margin: 10px 0 18px; }
+  .about-content > p { color: var(--text-dim); margin-bottom: 26px; }
+  .check-list li {
+    display: flex; gap: 12px; align-items: flex-start;
+    margin-bottom: 14px; color: var(--text); font-size: .98rem;
+  }
+  .check-list svg { flex-shrink: 0; width: 21px; height: 21px; stroke: var(--accent); margin-top: 2px; }
+
+  /* ===== Testimonials ===== */
+  .testimonials { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .testi-card {
+    background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px 26px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .stars { color: var(--accent); font-size: 1rem; letter-spacing: 3px; }
+  .testi-card blockquote { color: var(--text-dim); font-size: .97rem; flex: 1; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(245,166,35,.15); border: 1px solid rgba(245,166,35,.3);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; color: var(--accent); font-size: .9rem;
+  }
+  .testi-author strong { display: block; font-size: .95rem; }
+  .testi-author span { color: var(--text-dim); font-size: .82rem; }
+
+  /* ===== Contact ===== */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: start; }
+  .info-block { display: flex; gap: 16px; margin-bottom: 26px; }
+  .info-block .service-icon { width: 46px; height: 46px; margin: 0; flex-shrink: 0; }
+  .info-block .service-icon svg { width: 22px; height: 22px; }
+  .info-block h4 { font-size: 1rem; margin-bottom: 4px; }
+  .info-block p, .info-block a { color: var(--text-dim); font-size: .95rem; }
+  .info-block a:hover { color: var(--accent); }
+  .hours-table { width: 100%; font-size: .93rem; border-collapse: collapse; }
+  .hours-table td { padding: 4px 0; color: var(--text-dim); }
+  .hours-table td:last-child { text-align: right; color: var(--text); }
+
+  .contact-form {
+    background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 34px 30px;
+  }
+  .contact-form h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
+  .contact-form > p { color: var(--text-dim); font-size: .92rem; margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: .82rem; font-weight: 600; color: var(--text-dim); margin-bottom: 6px; }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 12px 14px;
+    background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px;
+    color: var(--text); font-size: .95rem; font-family: inherit;
+    transition: border-color .2s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: var(--accent);
+  }
+  .field textarea { resize: vertical; min-height: 100px; }
+  .form-note { font-size: .8rem; color: var(--text-dim); margin-top: 12px; }
+  .form-success {
+    display: none; margin-top: 16px; padding: 14px 16px; border-radius: 10px;
+    background: rgba(60,180,110,.12); border: 1px solid rgba(60,180,110,.4);
+    color: #7fdba6; font-size: .92rem;
+  }
+
+  /* ===== CTA band ===== */
+  .cta-band {
+    background: linear-gradient(120deg, rgba(245,166,35,.16), rgba(245,166,35,.05));
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    text-align: center; padding: 70px 0;
+  }
+  .cta-band h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 12px; }
+  .cta-band p { color: var(--text-dim); margin-bottom: 28px; }
+
+  /* ===== Footer ===== */
+  footer { padding: 44px 0; border-top: 1px solid var(--line); }
+  .footer-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap;
+  }
+  footer p { color: var(--text-dim); font-size: .88rem; }
+  .footer-links { display: flex; gap: 22px; font-size: .88rem; }
+  .footer-links a { color: var(--text-dim); }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ===== Reveal animation ===== */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px) {
+    .services-grid, .testi-grid { grid-template-columns: 1fr 1fr; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .trust-strip { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .nav-links {
+      display: none;
+      position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; align-items: flex-start; gap: 0;
+      background: var(--bg-soft); border-bottom: 1px solid var(--line);
+      padding: 10px 4%;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 13px 0; width: 100%; border-bottom: 1px solid var(--line); }
+    .nav-links a:last-of-type { border-bottom: none; }
+    .nav-links a.btn { margin: 12px 0; padding: 12px 22px; justify-content: center; border-bottom: none; }
+    .nav-toggle { display: block; }
+    .services-grid, .testi-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+    .hero { padding: 64px 0 72px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#top" class="brand" aria-label="Erik's Auto Care home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+      </svg>
+      <span>Erik's <em>Auto Care</em></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn">Book a Service</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <span class="eyebrow">Trusted Local Mechanic</span>
+        <h1>Honest repairs. <em>Fair prices.</em> Cars that run like new.</h1>
+        <p>From routine maintenance to complex diagnostics, Erik treats every car like his own — with straight answers, upfront quotes, and work that's done right the first time.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn">Book a Service</a>
+          <a href="tel:+15550123456" class="btn ghost">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call Now
+          </a>
+        </div>
+      </div>
+      <div class="trust-strip">
+        <div class="trust-item reveal"><strong>15+</strong><span>Years of experience</span></div>
+        <div class="trust-item reveal"><strong>2,500+</strong><span>Cars repaired</span></div>
+        <div class="trust-item reveal"><strong>12-mo</strong><span>Warranty on all work</span></div>
+        <div class="trust-item reveal"><strong>4.9★</strong><span>Average customer rating</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">What We Do</span>
+        <h2>Full-service auto repair &amp; maintenance</h2>
+        <p>Whatever your car needs, you'll get a clear diagnosis and an upfront quote before any work begins.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg>
+          </div>
+          <h3>Brake Service &amp; Repair</h3>
+          <p>Pads, rotors, calipers, and fluid — inspected and replaced so you stop safely, every time.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6 6.3 6 11.3a6 6 0 0 1-12 0c0-5 6-11.3 6-11.3z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg>
+          </div>
+          <h3>Oil Change &amp; Fluids</h3>
+          <p>Fast, clean oil changes with quality filters, plus coolant, brake, and transmission fluid service.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M9 20v-4h6v4M10 10h4"/></svg>
+          </div>
+          <h3>Engine Diagnostics</h3>
+          <p>Check-engine light on? Modern scan tools plus real experience find the actual problem — not a guess.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <h3>Scheduled Maintenance</h3>
+          <p>Factory-recommended service intervals that protect your warranty and keep small issues small.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></svg>
+          </div>
+          <h3>Tires &amp; Alignment</h3>
+          <p>Mounting, balancing, rotation, and precision alignment for even wear and a smooth, straight ride.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5L18.5 10H12l1-8z"/></svg>
+          </div>
+          <h3>Battery &amp; Electrical</h3>
+          <p>Batteries, alternators, starters, and wiring gremlins — tested, traced, and fixed properly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-visual reveal" aria-hidden="true">
+        <svg viewBox="0 0 200 150" fill="none" stroke="#f5a623" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M30 95l12-30a10 10 0 0 1 9-6h60a10 10 0 0 1 9 6l12 30"/>
+          <rect x="22" y="95" width="118" height="26" rx="8"/>
+          <circle cx="50" cy="121" r="11" fill="#1c212b"/>
+          <circle cx="112" cy="121" r="11" fill="#1c212b"/>
+          <path d="M40 95h82M55 72h50" opacity=".6"/>
+          <path d="M152 60l14-14M166 60l-14-14" opacity="0"/>
+          <path d="M158 42a13 13 0 1 0 13 13l17-17-8-8-17 17z" opacity=".85"/>
+        </svg>
+      </div>
+      <div class="about-content">
+        <span class="eyebrow">Meet Erik</span>
+        <h2>A mechanic you can actually talk to</h2>
+        <p>Erik has spent over 15 years under the hood, from daily drivers to work trucks. He built this shop on one simple idea: explain the problem in plain language, quote it honestly, and fix it right.</p>
+        <ul class="check-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Upfront pricing</strong> — a clear quote before any work starts, no surprises on the invoice.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Quality parts</strong> — OEM or better, backed by a 12-month / 12,000-mile warranty.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Honest advice</strong> — if a repair can wait, you'll hear that too. No upselling, ever.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Fast turnaround</strong> — most routine services done same-day, with updates along the way.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Customer Reviews</span>
+        <h2>Drivers who keep coming back</h2>
+        <p>Word of mouth built this shop — here's what customers say.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>"Erik found the real issue after two other shops just kept replacing parts. Explained everything, charged a fair price, and my car has run perfectly since."</blockquote>
+          <div class="testi-author">
+            <div class="avatar">MJ</div>
+            <div><strong>Maria J.</strong><span>Honda Civic owner</span></div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>"Finally a mechanic who doesn't talk down to you. He showed me the worn brake pads before replacing them and had me back on the road the same afternoon."</blockquote>
+          <div class="testi-author">
+            <div class="avatar">DT</div>
+            <div><strong>David T.</strong><span>F-150 owner</span></div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>"I've been bringing both our family cars here for three years. Fair, fast, and honest — Erik even told me once that a repair could wait six months. Who does that?"</blockquote>
+          <div class="testi-author">
+            <div class="avatar">SK</div>
+            <div><strong>Sarah K.</strong><span>Subaru Outback owner</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section class="cta-band">
+    <div class="container reveal">
+      <h2>Hearing a strange noise? Don't wait.</h2>
+      <p>Small problems become expensive ones. Get it checked out today.</p>
+      <a href="#contact" class="btn">Schedule an Inspection</a>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Get In Touch</span>
+        <h2>Book a service or ask a question</h2>
+        <p>Call, stop by, or send a message — Erik responds to every request personally.</p>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <div class="info-block reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <h4>Phone</h4>
+              <a href="tel:+15550123456">(555) 012-3456</a>
+            </div>
+          </div>
+          <div class="info-block reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h4>Shop Address</h4>
+              <p>123 Main Street, Your Town, ST 00000</p>
+            </div>
+          </div>
+          <div class="info-block reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </div>
+            <div>
+              <h4>Email</h4>
+              <a href="mailto:erik@eriksautocare.com">erik@eriksautocare.com</a>
+            </div>
+          </div>
+          <div class="info-block reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+            <div style="flex:1">
+              <h4>Hours</h4>
+              <table class="hours-table">
+                <tr><td>Monday – Friday</td><td>8:00 AM – 6:00 PM</td></tr>
+                <tr><td>Saturday</td><td>9:00 AM – 2:00 PM</td></tr>
+                <tr><td>Sunday</td><td>Closed</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="bookingForm">
+          <h3>Request an appointment</h3>
+          <p>Fill this out and Erik will get back to you within one business day.</p>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="vehicle">Vehicle</label>
+              <input type="text" id="vehicle" name="vehicle" placeholder="e.g. 2018 Toyota Camry">
+            </div>
+            <div class="field">
+              <label for="service">Service needed</label>
+              <select id="service" name="service">
+                <option>Oil change / maintenance</option>
+                <option>Brakes</option>
+                <option>Engine diagnostics</option>
+                <option>Tires / alignment</option>
+                <option>Battery / electrical</option>
+                <option>Something else</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">What's going on with the car?</label>
+            <textarea id="message" name="message" placeholder="Describe any noises, warning lights, or issues..."></textarea>
+          </div>
+          <button type="submit" class="btn" style="width:100%; justify-content:center;">Send Request</button>
+          <p class="form-note">Prefer to talk? Call <a href="tel:+15550123456" style="color:var(--accent)">(555) 012-3456</a> during shop hours.</p>
+          <div class="form-success" id="formSuccess">
+            ✓ Thanks! Your request is ready to send — your email app should have opened with the details. If not, just call or email us directly.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+      </svg>
+      <span>Erik's <em>Auto Care</em></span>
+    </a>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p>© <span id="year"></span> Erik's Auto Care. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // Current year in footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    })
+  );
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Booking form: no backend, so compose a mailto with the details
+  document.getElementById('bookingForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    const body = [
+      'Name: ' + f.name.value,
+      'Phone: ' + f.phone.value,
+      'Vehicle: ' + (f.vehicle.value || 'Not provided'),
+      'Service: ' + f.service.value,
+      '',
+      'Details:',
+      f.message.value || 'None'
+    ].join('\n');
+    window.location.href = 'mailto:erik@eriksautocare.com'
+      + '?subject=' + encodeURIComponent('Appointment request from ' + f.name.value)
+      + '&body=' + encodeURIComponent(body);
+    document.getElementById('formSuccess').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
