@@ -44,12 +44,6 @@ npm run build
 
 ## Deploy To Vercel
 
-1. Push this folder to a GitHub, GitLab, or Bitbucket repository.
-2. In Vercel, create a new project from that repository.
-3. Use the settings below.
-4. Leave environment variables empty.
-5. Deploy.
-
 ### Vercel Settings
 
 - Framework Preset: `Next.js`
